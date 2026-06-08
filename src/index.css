@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-foxlane-cream font-body text-[18px] font-normal leading-relaxed text-foxlane-charcoal antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal text-foxlane-charcoal;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    @apply bg-foxlane-orange text-white;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .container-fox {
+    @apply mx-auto w-full max-w-[1200px] px-6 md:px-10;
+  }
+
+  /* Legacy utilities used by secondary pages */
+  .container-luxury {
+    @apply mx-auto max-w-8xl px-6 lg:px-10 xl:px-12;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 lg:py-36;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-luxury;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .card-luxury {
+    @apply overflow-hidden border border-foxlane-charcoal/10 bg-white shadow-luxury transition-all duration-500 ease-luxury;
+  }
+
+  .card-luxury:hover {
+    @apply -translate-y-1 shadow-luxury-lg;
+  }
+
+  .image-overlay-gradient {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10;
+  }
+
+  /* Display headline — Larken substitute (Fraunces) */
+  .display-h {
+    @apply font-serif font-light leading-[1.08] tracking-[-0.01em];
+    font-optical-sizing: auto;
+  }
+
+  /* Eyebrow / button label — Mundial substitute (Montserrat) */
+  .eyebrow {
+    @apply font-sans text-[13px] font-semibold uppercase leading-none;
+    letter-spacing: 0.2em;
+  }
+
+  /* Text-only CTA link with a static underline (matches Figma) that
+     animates a brighter accent sweep on hover. */
+  .text-cta {
+    @apply relative inline-block pb-1.5 font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-foxlane-charcoal transition-colors duration-300 ease-luxury hover:text-foxlane-orange;
+  }
+
+  .text-cta::before {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-full bg-current opacity-40;
+  }
+
+  .text-cta::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-foxlane-orange transition-transform duration-500 ease-luxury;
+  }
+
+  .text-cta:hover::after {
+    @apply scale-x-100;
+  }
+
+  .body-serif {
+    @apply font-body text-[18px] font-normal leading-[1.6];
+  }
+
+  .grain-overlay {
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .form-label {
+    @apply mb-2.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foxlane-charcoal;
+  }
+
+  .form-input {
+    @apply w-full border border-foxlane-charcoal/15 bg-white px-4 py-3.5 font-body text-base text-foxlane-charcoal outline-none transition-all duration-300 ease-luxury placeholder:text-foxlane-muted/60 focus:border-foxlane-orange focus:shadow-[0_0_0_3px_rgba(214,90,59,0.12)];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
